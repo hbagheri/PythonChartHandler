@@ -112,6 +112,36 @@ def chart(request):
 For inline charts in a template/email, pass `chart.to_data_uri()` and use
 `<img src="{{ chart_uri }}">`.
 
+## Charts in HTML email
+
+Email clients can't fetch external images offline, and several (Outlook desktop, some
+Gmail setups) won't render inline SVG. The reliable approach is a base64 **PNG** embedded
+directly in the markup (`to_email_img()` does exactly this — it needs the `[raster]` extra):
+
+```python
+img = Chart.bar({"Mon": 8, "Tue": 12, "Wed": 5}).title("This week").to_email_img(alt="Activity")
+html = f"<h1>Your report</h1>{img}"
+# -> <img src="data:image/png;base64,iVBORw0KGgo..." alt="Activity" />
+```
+
+## Run the demo (Docker)
+
+A FastAPI gallery is bundled. With Docker it serves on **http://localhost:2200/**:
+
+```bash
+docker compose up -d --build
+# http://localhost:2200/                 — gallery (every type, inline PNG)
+# http://localhost:2200/charts/combo.png — single chart as PNG
+# http://localhost:2200/charts/pie.svg   — single chart as SVG
+```
+
+Without Docker:
+
+```bash
+pip install "pythoncharthandler[raster,demo]"
+uvicorn examples.fastapi_app:app --reload   # http://127.0.0.1:8000/
+```
+
 ## Development
 
 ```bash
