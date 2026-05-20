@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pythoncharthandler"
+version = "0.1.0"
+description = "Pure-Python charting library with pluggable backends (SVG core, optional Pillow raster) and base64/data-URI output for HTML email."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Hassan Bagheri", email = "bagheri.h@gmail.com" }]
+keywords = ["chart", "graph", "svg", "png", "base64", "email"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Topic :: Multimedia :: Graphics",
+    "Typing :: Typed",
+]
+
+[project.optional-dependencies]
+raster = ["pillow>=10.0"]
+demo = ["fastapi>=0.110", "uvicorn>=0.29"]
+dev = ["pytest>=8.0", "mypy>=1.8", "ruff>=0.5", "pillow>=10.0", "fastapi>=0.110", "httpx>=0.27"]
+
+[project.urls]
+Homepage = "https://github.com/hbagheri/PythonChartHandler"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+charthandler = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests"]
+
+[tool.mypy]
+python_version = "3.10"
+strict = true
+files = ["src"]
