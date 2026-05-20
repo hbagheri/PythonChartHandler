@@ -1,0 +1,7 @@
+# PythonChartHandler — FastAPI demo under uvicorn, served on host port 2200.
+services:
+  app:
+    build: .
+    container_name: pythoncharthandler
+    ports:
+      - "2200:2200"
