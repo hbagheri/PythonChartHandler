@@ -25,15 +25,18 @@ tokens are stored. Pushing a `v*` tag triggers `.github/workflows/publish.yml`.
 
 ## Cutting a release
 
+The version is derived from the git tag by **setuptools-scm** — there is **no version
+number to edit** anywhere. Just tag and push:
+
 ```bash
-# 1. bump the version in pyproject.toml and src/charthandler/__init__.py (__version__)
-# 2. update CHANGELOG.md
-# 3. commit, then tag and push:
-git commit -am "Release v0.1.1"
-git tag -a v0.1.1 -m "v0.1.1"
-git push origin main
-git push origin v0.1.1     # <- triggers the publish workflow
+# 1. (optional) update CHANGELOG.md and commit it
+# 2. tag the release and push the tag:
+git tag -a v0.2.0 -m "v0.2.0"
+git push origin v0.2.0     # <- builds version 0.2.0 and publishes it to PyPI
 ```
+
+Each tag must be a new, higher version (PyPI never allows re-uploading a version).
+Between releases, builds get a dev version like `0.2.0.dev3+g<hash>` automatically.
 
 The workflow builds the sdist + wheel and publishes them to PyPI. After it succeeds:
 

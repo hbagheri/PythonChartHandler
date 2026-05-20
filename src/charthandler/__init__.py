@@ -6,6 +6,8 @@
 
 from __future__ import annotations
 
+from importlib.metadata import PackageNotFoundError, version as _pkg_version
+
 from .chart import Chart
 from .exceptions import (
     ChartHandlerError,
@@ -27,7 +29,10 @@ from .spec import (
     Theme,
 )
 
-__version__ = "0.1.0"
+try:
+    __version__ = _pkg_version("pythoncharthandler")
+except PackageNotFoundError:  # pragma: no cover - running from a source tree without install
+    __version__ = "0.0.0+unknown"
 
 __all__ = [
     "Chart",
